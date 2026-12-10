@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kiloWHATT | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='webstyle.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <span>kiloWHATT</span>
+    </a>
+
+    <nav>
+        <a href="/" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#developers">Developers</a>
+        <a href="/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">BSIT 1-1 | GROUP 6</span>
+
+        <h1>WHATT THE <span>KILOWATTS!</span></h1>
+
+        <p>
+            Welcome to kiloWHATT! Calculate your electricity
+            consumption and estimate your electricity bill
+            with a simple and convenient tool.
+        </p>
+
+        <a href="/dashboard" class="btn">START CALCULATING →</a>
+    </div>
+
+    <div class="hero-logo">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="kiloWHATT Logo">
+        <h2>WATTS UP?!</h2>
+    </div>
+</section>
+
+<section class="steps">
+    <div>
+        <span>01</span>
+        <p>Enter your meter readings</p>
+    </div>
+    <div>
+        <span>02</span>
+        <p>Calculate electricity consumption</p>
+    </div>
+    <div>
+        <span>03</span>
+        <p>Estimate your electricity bill</p>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <span class="tag">GET TO KNOW US</span>
+    <h2>ABOUT <span>kiloWHATT</span></h2>
+
+    <div class="about-card">
+        <div>
+            <h3>What is kiloWHATT?</h3>
+            <p>
+                kiloWHATT is an electricity consumption calculator
+                designed to help users determine their electricity
+                usage and estimate their electricity bill.
+            </p>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature yellow">
+            <h3>TRACK USAGE</h3>
+            <p>Determine how much electricity you have consumed.</p>
+        </div>
+
+        <div class="feature peach">
+            <h3>ESTIMATE BILL</h3>
+            <p>Calculate your estimated electricity expenses.</p>
+        </div>
+
+        <div class="feature lavender">
+            <h3>VIEW HISTORY</h3>
+            <p>Review your previous electricity calculations.</p>
+        </div>
+    </div>
+
+    </p>
+</section>
+
+<section class="developers" id="developers">
+    <span class="tag">THE CREATORS</span>
+    <h2>MEET THE <span>DEVELOPERS</span></h2>
+
+    <div class="developer-card">
+        <div class="group-icon">G6</div>
+        <div>
+            <h3>BSIT 1-1 | GROUP 6</h3>
+            <p>
+                kiloWHATT is a group-developed project created
+                by our passionate team of developers consisting of:
+                
+               <p>
+                Alas, Hyacinth Heart
+                and friends
+               </p> 
+
+                
+                To provide a simple and convenient way of
+                calculating electricity consumption and
+                estimating electricity costs.
+
+            </p>
+            <strong>Developers | 2026</strong>
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div>
+        <h2>OHM WATT? READY TO CALCULATE?</h2>
+        <p>Start checking your electricity consumption today!</p>
+    </div>
+    <a href="/dashboard" class="btn dark-btn">OPEN DASHBOARD →</a>
+</section>
+
+<footer>
+    <div class="footer-brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <h3>kiloWHATT</h3>
+    </div>
+
+    <p> 2026 | BSIT 1-1 | GROUP 6</p>
+</footer>
+
+</body>
+</html>

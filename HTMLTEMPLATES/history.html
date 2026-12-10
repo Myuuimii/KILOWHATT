@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kiloWHATT | History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='webstyle.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <span>kiloWHATT</span>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history" class="active">History</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="tag">SAVED RECORDS</span>
+        <h1>CALCULATION <span>HISTORY</span></h1>
+        <p>Review your previous electricity calculations.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="history-card">
+
+        <div class="history-heading">
+            <h2>PREVIOUS CALCULATIONS</h2>
+            <a href="/dashboard" class="btn">+ NEW CALCULATION</a>
+        </div>
+
+        {% if records %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Previous</th>
+                        <th>Current</th>
+                        <th>Consumption</th>
+                        <th>Rate</th>
+                        <th>Total Bill</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>{{ item["created_at"] }}</td>
+                        <td>{{ "{:,.2f}".format(item["previous_reading"]) }}</td>
+                        <td>{{ "{:,.2f}".format(item["current_reading"]) }}</td>
+                        <td>{{ "{:,.2f}".format(item["consumption"]) }} kWh</td>
+                        <td>₱{{ "{:,.4f}".format(item["rate"]) }}</td>
+                        <td class="total-cell">
+                            ₱{{ "{:,.2f}".format(item["total_bill"]) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <form method="POST" action="/history/clear" class="clear-form">
+            <button type="submit" class="btn outline-btn">
+                CLEAR HISTORY
+            </button>
+        </form>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">⚡</div>
+            <h2>NO RECORDS YET</h2>
+            <p>Your calculations will appear here.</p>
+            <a href="/dashboard" class="btn">START CALCULATING →</a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <h3>kiloWHATT</h3>
+    </div>
+    <p> 2026 | BSIT 1-1 | GROUP 6</p>
+</footer>
+
+</body>
+</html>

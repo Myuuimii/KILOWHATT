@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kiloWHATT | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='webstyle.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <span>kiloWHATT</span>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="tag">ELECTRICITY CALCULATOR</span>
+        <h1>YOUR <span>DASHBOARD</span></h1>
+        <p>Calculate your electricity consumption and estimated bill.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="calculator-layout">
+
+        <section class="calculator">
+            <h2>⚡ ENTER YOUR READINGS</h2>
+
+            <form method="POST" action="/dashboard">
+
+                <label for="previous_reading">
+                    Previous Meter Reading (kWh)
+                </label>
+                <input
+                    type="number"
+                    id="previous_reading"
+                    name="previous_reading"
+                    min="0"
+                    step="any"
+                    placeholder="Enter previous reading"
+                    required
+                >
+
+                <label for="current_reading">
+                    Current Meter Reading (kWh)
+                </label>
+                <input
+                    type="number"
+                    id="current_reading"
+                    name="current_reading"
+                    min="0"
+                    step="any"
+                    placeholder="Enter current reading"
+                    required
+                >
+
+                <label for="rate">
+                    Meralco Rate per kWh (₱)
+                </label>
+                <input
+                    type="number"
+                    id="rate"
+                    name="rate"
+                    min="0"
+                    step="any"
+                    placeholder="Enter rate per kWh"
+                    required
+                >
+
+                <p class="input-note">
+                    Enter the applicable electricity rate for your billing period.
+                </p>
+
+                <button type="submit" class="btn full-btn">
+                    CALCULATE BILL →
+                </button>
+
+            </form>
+        </section>
+
+        <aside class="formula">
+            <span class="tag">HOW IT WORKS</span>
+            <h2>CALCULATION FORMULA</h2>
+
+            <div class="formula-step">
+                <strong>01</strong>
+                <p>Current Reading - Previous Reading</p>
+            </div>
+
+            <div class="formula-result">
+                = Electricity Consumption (kWh)
+            </div>
+
+            <div class="formula-step">
+                <strong>02</strong>
+                <p>Consumption × Rate per kWh</p>
+            </div>
+
+            <div class="formula-result">
+                = Estimated Electricity Bill
+            </div>
+        </aside>
+
+    </div>
+
+    {% if result %}
+    <section class="result-card">
+        <span class="tag">CALCULATION COMPLETE</span>
+        <h2>YOUR ESTIMATED BILL</h2>
+
+        <div class="bill-amount">
+            ₱{{ "{:,.2f}".format(result["total_bill"]) }}
+        </div>
+
+        <div class="result-details">
+            <div>
+                <span>Previous Reading</span>
+                <strong>{{ "{:,.2f}".format(result["previous_reading"]) }} kWh</strong>
+            </div>
+
+            <div>
+                <span>Current Reading</span>
+                <strong>{{ "{:,.2f}".format(result["current_reading"]) }} kWh</strong>
+            </div>
+
+            <div>
+                <span>Electricity Consumed</span>
+                <strong>{{ "{:,.2f}".format(result["consumption"]) }} kWh</strong>
+            </div>
+
+            <div>
+                <span>Rate per kWh</span>
+                <strong>₱{{ "{:,.4f}".format(result["rate"]) }}</strong>
+            </div>
+        </div>
+
+        <p class="note">
+            This is an estimated bill based on the rate you entered.
+            Actual electricity bills may contain additional charges.
+        </p>
+
+        <a href="/history" class="btn dark-btn">VIEW HISTORY →</a>
+    </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <img src="{{ url_for('static', filename='logo.webp') }}" alt="Logo">
+        <h3>kiloWHATT</h3>
+    </div>
+    <p> 2026 | BSIT 1-1 | GROUP 6</p>
+
+</footer>
+
+</body>
+</html>
